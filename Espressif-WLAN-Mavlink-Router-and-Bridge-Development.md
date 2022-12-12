@@ -124,4 +124,187 @@ Here is a [good thread](https://community.platformio.org/t/esp32-board-selection
 Included is the reference schematic as found in the Espressif documentation and related notes.
 
 
+## Building for WROOM Modules
+I have tested with several generations of the WROOM Module, with onboard and external antenna. Here is what a typical build
+and flash looks like with esp-prog connected to TMS, TDI, TDO, TCK, and GND.
 
+```
+ platformio run -e espwroom32 -t uploadProcessing espwroom32 (platform: espressif32; framework: arduino; board: esp32dev)
+--------------------------------------------------------------------------------
+Tool Manager: Installing espressif/toolchain-xtensa-esp32 @ 8.4.0+2021r2-patch3
+Downloading  [####################################]  100%          
+Unpacking  [####################################]  100%          
+Tool Manager: toolchain-xtensa-esp32@8.4.0+2021r2-patch3 has been installed!
+Verbose mode can be enabled via `-v, --verbose` option
+CONFIGURATION: https://docs.platformio.org/page/boards/espressif32/esp32dev.html
+PLATFORM: Espressif 32 (5.2.0+sha.fee4b73) > Espressif ESP32 Dev Module
+HARDWARE: ESP32 240MHz, 320KB RAM, 4MB Flash
+DEBUG: Current (esp-prog) External (cmsis-dap, esp-bridge, esp-prog, iot-bus-jtag, jlink, minimodule, olimex-arm-usb-ocd, olimex-arm-usb-ocd-h, olimex-arm-usb-tiny-h, olimex-jtag-tiny, tumpa)
+PACKAGES: 
+ - framework-arduinoespressif32 @ 3.20005.220925 (2.0.5) 
+ - tool-esptoolpy @ 1.40400.0 (4.4.0) 
+ - tool-mkfatfs @ 2.0.1 
+ - tool-mklittlefs @ 1.203.210628 (2.3) 
+ - tool-mkspiffs @ 2.230.0 (2.30) 
+ - tool-openocd-esp32 @ 2.1100.20220706 (11.0) 
+ - toolchain-xtensa-esp32 @ 8.4.0+2021r2-patch3
+LDF: Library Dependency Finder -> https://bit.ly/configure-pio-ldf
+LDF Modes: Finder ~ chain, Compatibility ~ soft
+Found 33 compatible libraries
+Scanning dependencies...
+Dependency Graph
+|-- Update @ 2.0.0
+|-- WebServer @ 2.0.0
+|   |-- WiFi @ 2.0.0
+|   |-- FS @ 2.0.0
+|-- EEPROM @ 2.0.0
+|-- WiFi @ 2.0.0
+|-- mavlink
+Building in release mode
+Compiling .pio/build/espwroom32/src/main.cpp.o
+In file included from src/main.cpp:53:
+/home/jfd/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/esp_event/include/esp_event_loop.h:2:2: warning: #warning "esp_event_loop.h is deprecated, please include esp_event.h instead" [-Wcpp]
+ #warning "esp_event_loop.h is deprecated, please include esp_event.h instead"
+  ^~~~~~~
+Compiling .pio/build/espwroom32/src/mavesp8266.cpp.o
+Compiling .pio/build/espwroom32/src/mavesp8266_component.cpp.o
+Compiling .pio/build/espwroom32/src/mavesp8266_gcs.cpp.o
+In file included from src/mavesp8266_gcs.cpp:44:
+/home/jfd/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/tcpip_adapter/include/tcpip_adapter.h:15:2: warning: #warning "This header is deprecated, please use new network related API in esp_netif.h" [-Wcpp]
+ #warning "This header is deprecated, please use new network related API in esp_netif.h"
+  ^~~~~~~
+Compiling .pio/build/espwroom32/src/mavesp8266_httpd.cpp.o
+Compiling .pio/build/espwroom32/src/mavesp8266_parameters.cpp.o
+Compiling .pio/build/espwroom32/src/mavesp8266_vehicle.cpp.o
+Building .pio/build/espwroom32/bootloader.bin
+esptool.py v4.4
+Creating esp32 image...
+Merged 1 ELF section
+Successfully created esp32 image.
+Generating partitions .pio/build/espwroom32/partitions.bin
+Compiling .pio/build/espwroom32/lib064/Update/HttpsOTAUpdate.cpp.o
+Compiling .pio/build/espwroom32/lib064/Update/Updater.cpp.o
+Archiving .pio/build/espwroom32/lib064/libUpdate.a
+Indexing .pio/build/espwroom32/lib064/libUpdate.a
+Compiling .pio/build/espwroom32/lib005/WiFi/WiFi.cpp.o
+Compiling .pio/build/espwroom32/lib005/WiFi/WiFiAP.cpp.o
+Compiling .pio/build/espwroom32/lib005/WiFi/WiFiClient.cpp.o
+Compiling .pio/build/espwroom32/lib005/WiFi/WiFiGeneric.cpp.o
+Compiling .pio/build/espwroom32/lib005/WiFi/WiFiMulti.cpp.o
+Compiling .pio/build/espwroom32/lib005/WiFi/WiFiSTA.cpp.o
+Compiling .pio/build/espwroom32/lib005/WiFi/WiFiScan.cpp.o
+Compiling .pio/build/espwroom32/lib005/WiFi/WiFiServer.cpp.o
+Compiling .pio/build/espwroom32/lib005/WiFi/WiFiUdp.cpp.o
+Archiving .pio/build/espwroom32/lib005/libWiFi.a
+Indexing .pio/build/espwroom32/lib005/libWiFi.a
+Compiling .pio/build/espwroom32/lib995/FS/FS.cpp.o
+Compiling .pio/build/espwroom32/lib995/FS/vfs_api.cpp.o
+Archiving .pio/build/espwroom32/lib995/libFS.a
+Indexing .pio/build/espwroom32/lib995/libFS.a
+Compiling .pio/build/espwroom32/libdca/WebServer/Parsing.cpp.o
+Compiling .pio/build/espwroom32/libdca/WebServer/WebServer.cpp.o
+Compiling .pio/build/espwroom32/libdca/WebServer/detail/mimetable.cpp.o
+Archiving .pio/build/espwroom32/libdca/libWebServer.a
+Indexing .pio/build/espwroom32/libdca/libWebServer.a
+Compiling .pio/build/espwroom32/lib8cd/EEPROM/EEPROM.cpp.o
+Archiving .pio/build/espwroom32/lib8cd/libEEPROM.a
+Indexing .pio/build/espwroom32/lib8cd/libEEPROM.a
+Compiling .pio/build/espwroom32/FrameworkArduino/Esp.cpp.o
+Compiling .pio/build/espwroom32/FrameworkArduino/FirmwareMSC.cpp.o
+Compiling .pio/build/espwroom32/FrameworkArduino/FunctionalInterrupt.cpp.o
+Compiling .pio/build/espwroom32/FrameworkArduino/HWCDC.cpp.o
+Compiling .pio/build/espwroom32/FrameworkArduino/HardwareSerial.cpp.o
+Compiling .pio/build/espwroom32/FrameworkArduino/IPAddress.cpp.o
+Compiling .pio/build/espwroom32/FrameworkArduino/IPv6Address.cpp.o
+Compiling .pio/build/espwroom32/FrameworkArduino/MD5Builder.cpp.o
+Compiling .pio/build/espwroom32/FrameworkArduino/Print.cpp.o
+Compiling .pio/build/espwroom32/FrameworkArduino/Stream.cpp.o
+Compiling .pio/build/espwroom32/FrameworkArduino/StreamString.cpp.o
+Compiling .pio/build/espwroom32/FrameworkArduino/Tone.cpp.o
+Compiling .pio/build/espwroom32/FrameworkArduino/USB.cpp.o
+Compiling .pio/build/espwroom32/FrameworkArduino/USBCDC.cpp.o
+Compiling .pio/build/espwroom32/FrameworkArduino/USBMSC.cpp.o
+Compiling .pio/build/espwroom32/FrameworkArduino/WMath.cpp.o
+Compiling .pio/build/espwroom32/FrameworkArduino/WString.cpp.o
+Compiling .pio/build/espwroom32/FrameworkArduino/base64.cpp.o
+Compiling .pio/build/espwroom32/FrameworkArduino/cbuf.cpp.o
+Compiling .pio/build/espwroom32/FrameworkArduino/esp32-hal-adc.c.o
+Compiling .pio/build/espwroom32/FrameworkArduino/esp32-hal-bt.c.o
+Compiling .pio/build/espwroom32/FrameworkArduino/esp32-hal-cpu.c.o
+Compiling .pio/build/espwroom32/FrameworkArduino/esp32-hal-dac.c.o
+Compiling .pio/build/espwroom32/FrameworkArduino/esp32-hal-gpio.c.o
+Compiling .pio/build/espwroom32/FrameworkArduino/esp32-hal-i2c-slave.c.o
+Compiling .pio/build/espwroom32/FrameworkArduino/esp32-hal-i2c.c.o
+Compiling .pio/build/espwroom32/FrameworkArduino/esp32-hal-ledc.c.o
+Compiling .pio/build/espwroom32/FrameworkArduino/esp32-hal-matrix.c.o
+Compiling .pio/build/espwroom32/FrameworkArduino/esp32-hal-misc.c.o
+Compiling .pio/build/espwroom32/FrameworkArduino/esp32-hal-psram.c.o
+Compiling .pio/build/espwroom32/FrameworkArduino/esp32-hal-rgb-led.c.o
+Compiling .pio/build/espwroom32/FrameworkArduino/esp32-hal-rmt.c.o
+Compiling .pio/build/espwroom32/FrameworkArduino/esp32-hal-sigmadelta.c.o
+Compiling .pio/build/espwroom32/FrameworkArduino/esp32-hal-spi.c.o
+Compiling .pio/build/espwroom32/FrameworkArduino/esp32-hal-time.c.o
+Compiling .pio/build/espwroom32/FrameworkArduino/esp32-hal-timer.c.o
+Compiling .pio/build/espwroom32/FrameworkArduino/esp32-hal-tinyusb.c.o
+Compiling .pio/build/espwroom32/FrameworkArduino/esp32-hal-touch.c.o
+Compiling .pio/build/espwroom32/FrameworkArduino/esp32-hal-uart.c.o
+Compiling .pio/build/espwroom32/FrameworkArduino/firmware_msc_fat.c.o
+Compiling .pio/build/espwroom32/FrameworkArduino/libb64/cdecode.c.o
+Compiling .pio/build/espwroom32/FrameworkArduino/libb64/cencode.c.o
+Compiling .pio/build/espwroom32/FrameworkArduino/main.cpp.o
+Compiling .pio/build/espwroom32/FrameworkArduino/stdlib_noniso.c.o
+Compiling .pio/build/espwroom32/FrameworkArduino/wiring_pulse.c.o
+Compiling .pio/build/espwroom32/FrameworkArduino/wiring_shift.c.o
+Archiving .pio/build/espwroom32/libFrameworkArduino.a
+Indexing .pio/build/espwroom32/libFrameworkArduino.a
+Linking .pio/build/espwroom32/firmware.elf
+Retrieving maximum program size .pio/build/espwroom32/firmware.elf
+Checking size .pio/build/espwroom32/firmware.elf
+Advanced Memory Usage is available via "PlatformIO Home > Project Inspect"
+RAM:   [=         ]  13.9% (used 45600 bytes from 327680 bytes)
+Flash: [======    ]  61.7% (used 808153 bytes from 1310720 bytes)
+Building .pio/build/espwroom32/firmware.bin
+esptool.py v4.4
+Creating esp32 image...
+Merged 25 ELF sections
+Successfully created esp32 image.
+Configuring upload protocol...
+AVAILABLE: cmsis-dap, esp-bridge, esp-prog, espota, esptool, iot-bus-jtag, jlink, minimodule, olimex-arm-usb-ocd, olimex-arm-usb-ocd-h, olimex-arm-usb-tiny-h, olimex-jtag-tiny, tumpa
+CURRENT: upload_protocol = esp-prog
+Uploading .pio/build/espwroom32/firmware.bin
+Open On-Chip Debugger  v0.11.0-esp32-20220706 (2022-07-06-15:48)
+Licensed under GNU GPL v2
+For bug reports, read
+	http://openocd.org/doc/doxygen/bugs.html
+debug_level: 1
+
+adapter speed: 20000 kHz
+
+WARNING: boards/esp-wroom-32.cfg is deprecated, and may be removed in a future release.
+adapter speed: 5000 kHz
+
+Warn : Not full dbg stub table 1 of 2
+** Programming Started **
+** Programming Finished in 9168 ms **
+** Verify Started **
+** Verify OK **
+** Programming Started **
+** Programming Finished in 1106 ms **
+** Verify Started **
+** Verify OK **
+** Programming Started **
+** Programming Finished in 781 ms **
+** Verify Started **
+** Verify OK **
+** Programming Started **
+** Programming Finished in 867 ms **
+** Verify Started **
+** Verify OK **
+shutdown command invoked
+======================== [SUCCESS] Took 610.78 seconds ========================
+
+Environment    Status    Duration
+-------------  --------  ------------
+espwroom32     SUCCESS   00:10:10.776
+========================= 1 succeeded in 00:10:10.776 =========================
+```
